@@ -1,0 +1,6 @@
+const path=require('node:path'),fs=require('node:fs')
+const project=path.resolve(__dirname,'..')
+const nm=path.resolve(process.env.ROQIA_MODULES||path.join(project,'node_modules'))
+require(path.join(nm,'esbuild')).buildSync({entryPoints:[path.join(__dirname,'sculpture.js')],bundle:true,minify:true,format:'iife',nodePaths:[nm],target:'es2020',outfile:path.join(project,'dist/vendor/sculpture.js')})
+for(const file of ['gsap.min.js','ScrollTrigger.min.js']) fs.copyFileSync(path.join(nm,'gsap/dist',file),path.join(project,'dist/vendor',file))
+fs.copyFileSync(path.join(nm,'three/LICENSE'),path.join(project,'dist/vendor/three-LICENSE.txt'))
