@@ -1,0 +1,209 @@
+/* Brand, pointer light and navigation */
+.signature img{display:block;height:auto}
+.signature{position:relative;display:block;line-height:0;flex:none}
+.signature svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;
+ fill:none;stroke:#dbd4ff;stroke-width:1.45;filter:drop-shadow(0 0 4px #9772ff);opacity:0}
+.light .signature svg{stroke:#5523c2}
+@keyframes markFill{0%,30%{opacity:0}90%,100%{opacity:1}}
+@keyframes markStroke{0%{opacity:.3;stroke-dashoffset:1}20%{opacity:1}77%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes nameSheen{0%{background-position:100% center}100%{background-position:0 center}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .signature img{animation:markFill 1.15s both}
+ html:not(.still) .signature svg{opacity:1}
+ html:not(.still) .signature path{stroke-dasharray:1;animation:markStroke 1.26s both}
+ html:not(.still) .signature path+path{animation-delay:.13s}
+ @supports (background-clip:text){
+  html:not(.still) h1 span{background:linear-gradient(106deg,var(--fg) 36%,var(--accent) 47%,#8adfff 50%,var(--fg) 57%) 100% center / 280% 100% no-repeat;background-clip:text;color:transparent;animation:nameSheen 1.75s 1.1s both}
+  html[dir=rtl]:not(.still) h1 span:first-child,html[dir=ltr]:not(.still) h1 span+span{animation-delay:1.65s}
+ }
+}
+.reading{position:absolute;height:2px;bottom:-1px;width:100%;transform:scaleX(0);transform-origin:right center;pointer-events:none;
+ background:linear-gradient(90deg,#92d9ff,#bd9cff 52%,#8a6eff);box-shadow:0 0 9px #bc9aff9e;z-index:1}
+html[dir=ltr] .reading{transform-origin:left center}
+#halo{position:fixed;left:0;top:0;width:clamp(390px,40vw,740px);aspect-ratio:1;
+ margin:0;translate:-50% -50%;background:radial-gradient(closest-side,#7b59ff21,transparent);
+ z-index:2;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
+#halo.awake{opacity:1}
+.light #halo{background:radial-gradient(closest-side,#9676ff17,transparent)}
+@media(hover:none),(pointer:coarse),(max-width:740px){#halo{display:none}}
+.still #halo,.still .signature svg{display:none}
+@keyframes confirmPDF{0%{opacity:.25;transform:scale(.4) rotate(-25deg)}70%{transform:scale(1.2)}100%{transform:none}}
+.download.sent svg{color:#55dfa7;stroke-width:2.7;animation:confirmPDF .35s}
+.light .download.sent svg{color:#047650}
+.themeShift,.themeShift *,.themeShift *::before,.themeShift *::after{transition:none!important}
+.themeShift::view-transition-old(root),.themeShift::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.themeShift::view-transition-new(root){z-index:2}
+.themeShift::view-transition-old(root){z-index:1}
+
+/* The WebGL renderer is anchored to the symbol until the glass separates. */
+.sculpture.breaking:after,.sculpture.breaking:before{opacity:0}
+canvas.crystalFlight{position:fixed;top:0;left:0;width:100vw;height:100%;z-index:4;pointer-events:none;display:block}
+.sculpture.ready canvas,.sculpture.ready img{transition:opacity .34s}
+.sculpture.breaking img{transition:none!important}
+.showcase{position:relative;isolation:isolate;--tint:#b1a2ff;--cast:#8d73fa34}
+:is(.showcase,dialog)[data-id=qei]{--tint:#83daff;--cast:#55b5e834}
+:is(.showcase,dialog)[data-id=law]{--tint:#e4bb77;--cast:#ebb04a33}
+:is(.showcase,dialog)[data-id=wise]{--tint:#d9b393;--cast:#b8906a36}
+.showcase:before{content:'';position:absolute;inset:8% 1%;box-shadow:0 0 95px 15px var(--cast);border-radius:30px;transition:box-shadow .8s;z-index:-1}
+.crystalBorder{position:absolute;width:calc(100% + 8px);height:calc(100% + 8px);top:-4px;left:-4px;overflow:visible;pointer-events:none;opacity:0;z-index:2;filter:drop-shadow(0 0 5px var(--tint))}
+.glassLine{stroke-width:2.2px;stroke-dasharray:.5 1.5;stroke-dashoffset:.5;stroke-linecap:round}
+.showcase:not([data-id=pulse]) .glassLine{stroke:var(--tint)}
+/* The glass outline is drawn in two parallel halves. */
+.crystalBorder .glassReturn{transform:rotate(180deg);transform-box:fill-box;transform-origin:center}
+.featureText,.controls,.tabs button{position:relative}
+.featureText{background:transparent}
+.feature[data-id=qei]{background:linear-gradient(115deg,#d3e0ef,#eaf2fb 71%)}
+.feature[data-id=law]{background:linear-gradient(119deg,#b9c4d5,#eef0f3 73%)}
+.feature[data-id=wise]{background:linear-gradient(124deg,#d9caba,#f8f2ec 75%)}
+html[dir=ltr] .feature[data-id=qei]{background:linear-gradient(245deg,#d3e0ef,#eaf2fb 71%)}
+html[dir=ltr] .feature[data-id=law]{background:linear-gradient(241deg,#b9c4d5,#eef0f3 73%)}
+html[dir=ltr] .feature[data-id=wise]{background:linear-gradient(236deg,#d9caba,#f8f2ec 75%)}
+#feature:not([data-id=pulse]) .featureVisual{width:100%;height:auto;aspect-ratio:1.49;align-self:center;overflow:visible}
+#feature:not([data-id=pulse]) #poster{visibility:hidden;position:absolute;inset:0}
+#feature .hardware{display:block;position:absolute;inset:0;perspective:1100px;direction:ltr;isolation:isolate}
+#feature .hardware img{display:block;mask-image:none!important;transform:none;transition:none}
+.deskShadow{position:absolute;left:7%;right:6%;height:13%;bottom:2%;background:radial-gradient(ellipse closest-side,#0d102e69,transparent);filter:blur(6px)}
+.computer{display:block;position:absolute;top:10%;left:18%;width:76%;height:79%;perspective:1100px}
+.lid{display:block;position:absolute;inset:0 0 3.4%;transform-origin:center bottom;backface-visibility:hidden;
+ background:linear-gradient(110deg,#292a33,#050609 30%,#1c1d23);border:1px solid #1c2025;
+ box-shadow:0 0 0 1px #b7b9bd,0 1px 2px #0007,0 10px 20px #131e3122;
+ border-radius:3.9% 3.9% 1% 1% / 5.9% 5.9% 1% 1%;overflow:hidden}
+.lid:before{content:"";position:absolute;left:49.7%;top:1.35%;border-radius:50%;background:#171a24;width:.75%;aspect-ratio:1;box-shadow:0 0 1px 1px #ffffff12}
+.panelDisplay{display:block;position:absolute;inset:3.8% 2% 4.8%;border-radius:1.3% / 1.8%;overflow:hidden;background:#fafafa}
+#feature .panelDisplay img{width:100%;height:100%;object-fit:cover!important;object-position:top center}
+/* The wide screenshots would crop out navigation and the brand. Use the
+   complete desktop composition of these two supplied mockups inside the lid. */
+#feature:is([data-id=law],[data-id=wise]) .panelDisplay img{position:absolute;max-width:none;width:154.95%;height:150.13%;object-fit:fill!important;left:-37.12%;top:-22.25%}
+#feature[data-id=law] .panelDisplay{background:#15243c}
+.keyboard{position:absolute;left:-6%;bottom:0;width:112%;height:4%;border-radius:1.3% 1.3% 4% 4% / 25% 25% 95% 95%;background:linear-gradient(#f3f4f4,#bbbfc2 32%,#676b6d 62%,#28282a);box-shadow:0 4px 9px #0004}
+.keyboard:after{content:"";position:absolute;inset:0 42% 66%;border-radius:0 0 40% 40%;background:linear-gradient(90deg,#68686e,#dadbdf,#77767b)}
+.phoneFloat{display:block;position:absolute;left:4.3%;bottom:7.4%;width:22.8%;aspect-ratio:363/728;transform:translateZ(36px);border-radius:15% / 7.4%;box-shadow:4px 13px 21px #11172247}
+.lens{display:block;position:absolute;inset:0;overflow:hidden;border-radius:inherit;isolation:isolate}
+#feature .lens img,#details .fullImage[data-device=mobile] img{position:absolute;width:488.64%;max-width:none;height:161.55%;top:-43.9%;left:-14.49%;object-fit:fill!important}
+@keyframes handsetFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -2.7%;rotate:-.85deg}}
+@keyframes goldPass{0%{translate:-154% 0;opacity:0}28%,64%{opacity:.84}100%{translate:154% 0;opacity:0}}
+@keyframes settle{from{opacity:.32;scale:1.035}to{opacity:1;scale:1}}
+.panelDisplay:after,.fullImage .viewFrame:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(112deg,transparent 33%,#ffd99225 48%,#fff0c874 55%,transparent 66%);mix-blend-mode:screen}
+[data-id=law] .panelDisplay:after,[data-id=law][open] .viewFrame:after{animation:goldPass 1.15s .19s both}
+dialog[data-id=wise][open] .viewFrame img{animation:settle 1.12s ease-out}
+.showcase.inView .phoneFloat{animation:handsetFloat 5.6s 1s ease-in-out infinite}
+.showcase[data-id=wise] .featureVisual{transition-duration:.85s}
+.showcase[data-id=wise] .phoneFloat{animation-duration:8s}
+.feature:focus-within .phoneFloat{animation-play-state:paused}
+@media(max-width:740px){
+ .showcase .glassLine{rx:19;stroke-width:1.9px}
+ .crystalBorder{filter:none}
+ .feature{grid-template-rows:auto auto}
+ #feature:not([data-id=pulse]) .featureVisual{aspect-ratio:1.52}
+ .feature .phoneFloat{left:5%;width:22.5%}
+ .showcase:before{box-shadow:0 0 45px 7px var(--cast)}
+}
+/* The detail view retains native dialog focus management and Escape support. */
+#details{width:100%;height:100dvh;max-width:100%;max-height:100dvh;border:none;border-radius:0;background:var(--bg);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#details .dialogBar{padding-inline:clamp(1.1rem,4vw,5.5rem)}
+#details .dialogBar h2{line-height:1.6}
+#details .dialogScroll{flex:1;min-height:0}
+#details .dialogText{max-width:60rem;margin:auto;padding-block:1.4rem 3rem}
+#details .dialogText p{line-height:1.8}
+#details .fullImage:not(.big)[data-device=desktop] img{max-height:60dvh;max-width:100%;width:auto;margin:auto}
+#details .viewFrame{line-height:0}
+#details .fullImage{grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 40% 45%,var(--cast,#53447765),transparent 85%),#111221}
+#details .fullImage[data-device=mobile]{padding-block:1.25rem}
+#details .fullImage.big[data-device=mobile] img{max-height:none}
+#details .dialogBar.bottom{background:var(--bg)}
+@media(min-width:1100px) and (min-height:540px){
+ #details .dialogScroll:not(:has(.big)){display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);grid-template-rows:100%;align-items:start;overscroll-behavior:contain}
+ #details .dialogScroll:not(:has(.big)) .fullImage{position:sticky;top:0;height:100%;min-width:0;min-height:0;padding:2vw}
+ #details .dialogScroll:not(:has(.big)) .fullImage[data-device=desktop] img{max-height:calc(100dvh - 19rem);width:100%;object-fit:contain}
+ #details .dialogScroll:not(:has(.big)) .dialogText{padding:clamp(1.5rem,3.2vw,3rem)}
+ #details .fullImage[data-device=mobile]:not(.big) span.viewFrame{width:min(calc(50dvh - 9rem),25vw)}
+}
+.skillList li svg{overflow:visible;filter:drop-shadow(0 1px 0 #7350c7) drop-shadow(0 2px 3px #8155ef45);
+ transform:perspective(65px) rotateX(9deg) rotateY(-11deg);transition:transform .42s}
+.skillList li:hover svg,.skillList li:active svg{transform:perspective(65px) translateZ(6px) rotateY(20deg) rotateX(-12deg)}
+@keyframes iconLift{0%{opacity:.2;transform:perspective(70px) rotateY(-85deg) translateZ(-7px)}70%{transform:perspective(70px) rotateY(20deg) translateZ(7px)}100%{opacity:1}}
+.skillList.illustrated li svg{animation:iconLift .77s ease-out var(--lag) backwards}
+
+/* PulseFit pass and geographic connections */
+.flipPass{display:block;width:100%;height:154px;perspective:850px;text-align:start;border-radius:17px}
+.passWrap{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,.74,.27,1)}
+.flipPass .passCard{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipPass .frontPass{transform:rotateY(0)}
+.flipPass .rearPass{transform:rotateY(180deg);direction:inherit;background:linear-gradient(130deg,#a4cf38,#d4ff71);align-items:flex-start}
+.flipPass[aria-pressed=true] .passWrap{transform:rotateY(180deg)}
+.turnHint{display:grid;place-items:center;position:absolute;right:11px;bottom:10px;width:27px;height:27px;background:#15171bee;border-radius:50%;color:var(--lime)}
+.rearPass .turnHint{right:auto;inset-inline-end:10px}
+.turnHint svg{width:16px;height:16px}
+.rearPass b{font:600 1.01rem/1.4 var(--b)}
+.flipPass:focus-visible{outline-offset:4px;outline-color:var(--lime)}
+@keyframes enterPass{from{transform:perspective(800px) rotateY(-68deg) translateZ(-20px);opacity:.3}to{transform:perspective(800px) rotateY(0);opacity:1}}
+.entry{animation:enterPass .68s cubic-bezier(.23,.85,.23,1)}
+.fitInfo{padding-block:2.1rem}
+.network{background:#16162b;border:1px solid #474668;border-radius:1.15rem;overflow:hidden;margin-top:1.35rem;isolation:isolate;color:#f5f3ff}
+.mapWorld{aspect-ratio:720/288;direction:ltr;position:relative;overflow:hidden;background:radial-gradient(ellipse at 62% 49%,#333052,#131428 77%)}
+.mapLand,.flightPaths{width:100%;height:100%;position:absolute;inset:0}
+.mapLand{transform-origin:left top;background:url(assets/land.svg) center / 100% 100% no-repeat}
+.flightPaths{fill:none;stroke:#d4fa71;stroke-width:2.5;filter:drop-shadow(0 0 4px #b5eb4677)}
+@keyframes routeDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes glowPoint{0%,100%{stroke-width:4;stroke-opacity:.4}50%{stroke-width:14;stroke-opacity:.22}}
+.flightPaths path{stroke-dasharray:1;animation:routeDraw .95s cubic-bezier(.25,.1,.35,1) both}
+.flightPaths path:nth-child(2){animation-delay:.18s}
+.flightPaths circle{fill:#19182b;stroke:#ecffbb;stroke-width:2.6}
+.flightPaths .routeNow{fill:#c4fe45;stroke:#ceff6d}
+.pulseDemo.inView .routeNow{animation:glowPoint 2.2s infinite}
+.mapPlaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;padding:.55rem .6rem .65rem}
+.mapPlaces button{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#ffffff09;border:1px solid #ffffff24;color:#f2efff;font:600 1rem var(--b);min-height:2.74rem;border-radius:.66rem;transition:background .2s,color .2s}
+.mapPlaces svg{width:1rem;height:1rem}
+.mapPlaces button[aria-pressed=true],.mapPlaces button:hover{background:#cefa6a15;border-color:#cbfc6c7d;color:#ceff62}
+.steps{margin-top:1.15rem;gap:.38rem}
+.steps button{padding:.76rem .9rem}
+.fitStage .handset{flex:none}
+.fitStage{border-radius:0}
+/* The number underneath is always the actual total, even mid-transition. */
+#stats b{position:relative;text-align:center}
+#stats b[data-count]{color:transparent}
+#stats b[data-count]:after{content:attr(data-count);position:absolute;inset:0;color:#102641}
+.courseChart{margin:1rem auto .25rem}
+.courseChart h4{font:600 1rem/1.7 var(--b);margin-bottom:.68rem}
+.countsByCourse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.countsByCourse button{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:center;background:#fff;border:1px solid #d4e1eb;border-radius:.78rem;padding:.88rem 1rem;text-align:start;line-height:1.45;font-size:.998rem}
+.countsByCourse button:hover,.countsByCourse button[aria-pressed=true]{border-color:#315578;background:#f9fdff;box-shadow:inset 0 0 0 1px #315578}
+.countsByCourse b{font:800 .99rem Man,Arial}
+.plotTrack{display:block;grid-column:1/-1;width:100%;background:#deebf1;overflow:hidden;border-radius:10px}
+.plotFill{display:block;border-radius:10px;height:.5rem;background:linear-gradient(100deg,#4486bc,#153e6a)}
+.countsByCourse button:nth-child(2) i{background:linear-gradient(105deg,#319b89,#056756)}
+.countsByCourse button:nth-child(3) i{background:linear-gradient(105deg,#e7bc65,#ae7021)}
+@media(max-width:920px){
+ .mapPlaces button{gap:.24rem;font-size:.89rem}
+ .countsByCourse button{padding:.65rem;gap:.6rem;font-size:.94rem}
+ .countsByCourse{gap:.55rem}
+}
+@media(max-width:740px){
+ .mapWorld{max-width:28rem;margin:auto}
+ .fitInfo{padding:1.3rem 1.1rem 1.13rem}
+ .steps button{padding:.48rem .31rem;white-space:normal}
+ .network{margin-top:.96rem}
+ .countsByCourse{grid-template-columns:1fr}
+ .countsByCourse button{padding:.66rem .84rem;gap:.5rem}
+ .mapPlaces button{font-size:.96rem}
+ .mapPlaces{padding:.48rem;gap:.36rem}
+ .steps{gap:.14rem;margin-top:.82rem}
+}
+@media(max-width:420px){
+ .fitInfo{padding-inline:.9rem}
+ .mapPlaces svg{display:none}
+}
+@media(max-width:365px){
+ .mapPlaces button{font-size:.875rem}
+ .cta .download.sent svg{display:block;width:1rem;height:1rem}
+ .handset{max-width:calc(100% - 18px)}
+ .flipPass .passCard small,.flipPass .passCard span{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .signature svg,#halo{display:none}
+}
+@media(forced-colors:active){
+ h1 span,.role,#stats b[data-count]{background:none!important;color:CanvasText!important}
+ #stats b[data-count]:after{display:none}
+}
