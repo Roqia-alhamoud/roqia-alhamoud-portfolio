@@ -68,3 +68,7 @@ h2{font-size:1.48rem}.workhead{padding:1.4rem 0 1rem;gap:1rem}.tabs{width:100%;j
 @media(max-width:400px){.wrap{width:91%}.tabs button{padding-inline:.35rem}.brand{gap:.42rem;font-size:.87rem}.brand img{width:2.55rem}.cta a{padding-inline:.63rem}.tools .icon{width:2.1rem}.intro{padding-top:2rem}.contactBtn{font-size:.78rem}.tools{gap:.1rem}}
 @media(max-width:365px){.cta svg,.contactBtn{display:none}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.1rem}.lang{gap:.68rem}.lang em{margin-right:0}.contactRow a{font-size:1rem}.cta a{font-size:.81rem}.menu{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after,*:before{animation:none!important;transition:none!important}}
+
+.caseLinks{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.3rem;border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.8rem;font-size:1rem}
+.caseLinks a{color:var(--accent);text-decoration:underline;text-underline-offset:.32em;text-decoration-color:var(--line2);padding:.45rem 0}
+.caseLinks a:hover,.caseLinks a:focus-visible{text-decoration-color:currentColor}

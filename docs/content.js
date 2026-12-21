@@ -1,5 +1,7 @@
 const translations = {
-  "رقية الحمود | مطوّرة مواقع وتطبيقات": "Roqia Alhamoud | Web & App Developer",
+  "رقية الحمود | مطوّرة مواقع وتطبيقات | Roqia Alhamoud": "Roqia Alhamoud | Web & App Developer",
+  "صفحات المشاريع": "Project pages (Arabic)",
+  "مكتب د. نايف الأيداء للمحاماة": "Dr. Naif Al-Aida Law Office",
   "تخطَّ إلى المحتوى": "Skip to content",
   "رقية الحمود": "Roqia Alhamoud",
   "التنقّل الرئيسي": "Main navigation",

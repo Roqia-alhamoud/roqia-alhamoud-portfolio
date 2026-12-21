@@ -1,0 +1,17 @@
+.casePage{background:radial-gradient(ellipse at 25% 20%,#21183b,transparent 50%);min-height:100vh}
+.casePage>nav,.casePage main{width:min(90%,72rem);margin:auto}
+.casePage>nav,.casePage>nav a{display:flex;justify-content:space-between;align-items:center;gap:.65rem;font:500 1rem var(--h)}
+.casePage>nav{padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.casePage>nav:last-child{border-top:1px solid var(--line);margin-top:3rem}
+.casePage>nav a:hover,.eyebrow{color:var(--accent)}
+.caseIntro,.caseBody{display:grid;align-items:center;grid-template-columns:4fr 6fr;gap:clamp(2rem,5vw,5rem);padding:clamp(2rem,5vw,5rem) 0}
+.casePage h1{font-size:clamp(2rem,4vw,3.5rem);white-space:normal;text-wrap:balance;line-height:1.5}
+.casePage figure{padding:1rem;background:#ffffff07;border:1px solid var(--line);border-radius:1.4rem}
+.casePage figure img{display:block;width:100%;border-radius:.8rem;cursor:zoom-in}
+.casePage figcaption{font-size:.92rem;text-align:center;margin-top:.8rem;color:var(--muted)}
+.caseBody{grid-template-columns:1fr 1fr;align-items:start;border-top:1px solid var(--line);padding-bottom:2rem}
+.caseBody p,.caseIntro h1+p{color:var(--muted);line-height:1.9;margin-top:1rem}
+.scope{color:var(--accent);text-align:start;direction:inherit}
+@media(max-width:760px){.caseIntro,.caseBody{grid-template-columns:1fr}.casePage>nav a{font-size:.85rem}.casePage figure{padding:.6rem}}
+.casePage>nav{position:static;box-shadow:none;background:transparent}
+.casePage>nav a{border:0}
