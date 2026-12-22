@@ -207,3 +207,8 @@ dialog[data-id=wise][open] .viewFrame img{animation:settle 1.12s ease-out}
  h1 span,.role,#stats b[data-count]{background:none!important;color:CanvasText!important}
  #stats b[data-count]:after{display:none}
 }
+
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .art{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+ html:not(.still) .art.grabbing{cursor:grabbing}
+}

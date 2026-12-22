@@ -18,11 +18,14 @@ const studio=(()=>{
   const doc=document.documentElement
   const read=clamp(scrollY/Math.max(1,doc.scrollHeight-innerHeight))
   $('.reading').style.transform='scaleX('+read+')'
-  const start=Math.max(0,(scrollY+art.top)*.68)
+  // Separate the hero flight from the later project border animation.
+  const start=Math.max(0,(scrollY+art.top)*.12,scrollY+art.bottom-innerHeight*.95)
+  const finish=scrollY+art.bottom-document.querySelector('header').offsetHeight
+  const flight=canMove()?clamp((scrollY-start)/Math.max(1,finish-start)):0
   const end=scrollY+card.top-Math.min(206,innerHeight*.25)
   const travel=canMove()?clamp((scrollY-start)/Math.max(1,end-start)):0
-  if(travel!==window.portfolioTravel){
-   window.portfolioTravel=travel
+  if(flight!==window.portfolioTravel){
+   window.portfolioTravel=flight
    window.dispatchEvent(new Event('portfolio-travel'))
   }
   const progress=canMove()?clamp((travel-.47)/.53):1

@@ -83,7 +83,7 @@ void main(){
   gl_FragColor=vec4(color,1.);
 }`
 // Clip each extruded stroke into contiguous, bevelled sections. The pieces
-// inherit the current 3D pose before travelling to the showcase perimeter.
+// inherit the current 3D pose before travelling to the edges of the hero.
 function section(poly,y,above){
  const within=p=>above?p[1]>=y:p[1]<=y
  const out=[]
@@ -111,6 +111,7 @@ function crystalSections(forms,group){
    geo.translate(-center.x,-center.y,-center.z);geo.computeVertexNormals()
    center.z=0
    const part=new Mesh(geo,group.children[k].material)
+   part.userData.contour=shape.getPoints(3).map(v=>v.sub(center))
    const idx=k*5+i
    items.push({part,k,i,center,idx})
    field.add(part)
@@ -120,7 +121,7 @@ function crystalSections(forms,group){
 }
 const saturate=v=>Math.max(0,Math.min(1,v))
 const smooth=v=>{const t=saturate(v);return t*t*(3-2*t)}
-function placeSections(shards,group,bounds,target,travel,width,height){
+function placeSections(shards,group,bounds,target,travel,width,height,burst){
  group.updateMatrixWorld(true)
  const scale=bounds.width/12
  const x0=bounds.left+bounds.width*.5-width/2,y0=height/2-bounds.top-bounds.height*.5
@@ -132,23 +133,68 @@ function placeSections(shards,group,bounds,target,travel,width,height){
   const t=smooth(f),arc=Math.sin(Math.PI*t)
   const tx=(side<0?target.left:target.right)-width/2+side*4
   const ty=height/2-target.top-14-step*Math.min(target.height*.52,220)
-  const bend=(.07+step*.13)*bounds.width
+  const bend=(.025+step*.05)*bounds.width
   const x=x0+world.x*scale,y=y0+world.y*scale
   part.position.set(x+(tx-x)*t+side*arc*bend,y+(ty-y)*t+arc*(i-2)*scale*.84,world.z*scale+arc*scale*step)
+  const scatter=burst*(1-t)
+  part.position.x+=scatter*scale*(side*(.7+step)+Math.sin(idx*4)*.8)
+  part.position.y+=scatter*scale*((i-2)*.52+Math.cos(idx*3)*.65)
+  part.position.z+=scatter*scale*step
   parent.getWorldQuaternion(part.quaternion)
+  part.rotateY(scatter*side*(1.1+step*2))
+  part.rotateZ(scatter*Math.sin(idx*5)*1.4)
   part.rotateX((i%2?1:-1)*t*(2.1+step*4))
   part.rotateY(t*side*(2.85+step*3))
   part.rotateZ(t*(idx%2?1:-1)*(1.6+step*3))
-  // The centre of the page is clear while readers cross the project tabs.
-  const size=scale*(1-.84*smooth(f*1.84))*(1-smooth((f-.79)/.21))
+  // Shrink the pieces before the next section comes into view.
+  const size=scale*group.scale.x*(1-.3*scatter)*(1-.84*smooth(f*1.84))*(1-smooth((f-.79)/.21))
   part.scale.setScalar(Math.max(.00001,size));part.visible=size>.11
  }
 }
 
+// Lightweight software renderer for browsers without WebGL2. Use the same
+// object transforms and camera as the shader renderer, with simpler lighting.
+function vectorRenderer(){
+ const ctx=canvas.getContext('2d')
+ if(!ctx)throw Error('Canvas unavailable')
+ let ratio=1
+ const point=new Vector3()
+ return {
+  debug:{},setClearColor(){},setPixelRatio(value){ratio=value},
+  setSize(w,h){canvas.width=Math.round(ratio*w);canvas.height=Math.round(ratio*h)},
+  render(scene,camera){
+   const w=canvas.width,h=canvas.height
+   ctx.clearRect(0,0,w,h)
+   scene.updateMatrixWorld();camera.updateMatrixWorld()
+   const meshes=[]
+   scene.traverseVisible(m=>{if(m.isMesh)meshes.push(m)})
+   meshes.sort((a,b)=>a.matrixWorld.elements[14]-b.matrixWorld.elements[14])
+   for(const m of meshes){
+    const dir=m.matrixWorld.elements[10]>0?1:-1
+    for(let z=-4;z<=4;z++){
+     let top=Infinity,bottom=-Infinity
+     ctx.beginPath()
+     for(const v of m.userData.contour){
+      point.set(v.x,v.y,z*dir*.085).applyMatrix4(m.matrixWorld).project(camera)
+      const y=(1-point.y)*h/2
+      top=Math.min(top,y);bottom=Math.max(bottom,y)
+      ctx.lineTo((1+point.x)*w/2,y)
+     }
+     ctx.closePath()
+     const glow=ctx.createLinearGradient(0,top,0,bottom)
+     const palette=z===4?['#cabaff','#6066ef','#cffaff','#5543c4','#170f55','#918bff']:['#392888','#776aff','#261849']
+     palette.forEach((color,j)=>glow.addColorStop(j/(palette.length-1),color))
+     ctx.fillStyle=glow;ctx.fill()
+     ctx.lineWidth=ratio*(z===4?1.6:1)
+     ctx.strokeStyle=z===4?'#d3deff':'#6350c4';ctx.stroke()
+    }
+   }
+  }
+ }
+}
 function start(){
- const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
- if(!context) return
- const renderer=new WebGLRenderer({canvas,context,alpha:true,antialias:true,powerPreference:'low-power'})
+ const context=!navigator.connection?.saveData&&window.WebGL2RenderingContext&&canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
+ const renderer=!context?vectorRenderer():new WebGLRenderer({canvas,context,alpha:true,antialias:true,powerPreference:'low-power'})
  renderer.setClearColor(0,0)
  const scene=new Scene(), cam=new OrthographicCamera(-6,6,4,-4,.1,50)
  cam.position.set(0,0,15)
@@ -166,12 +212,32 @@ function start(){
    geo.setAttribute("strokePosition",geo.attributes.position)
    const mat=new ShaderMaterial({vertexShader,fragmentShader,uniforms:{uTime:time,uDay:day,uIndex:{value:k}}})
    const mesh=new Mesh(geo,mat)
+   mesh.userData.contour=shape.getPoints(5)
    mesh.position.x=(k-1)*3.03;mesh.rotation.y=(1-k)*.145
    group.add(mesh)
  })
  let pointer=new Vector2(),now=new Vector2(),isVisible=true,raf=0,last=0,failed=false
  const hero=document.getElementById('home')
- const target=document.getElementById('feature')
+ const art=mount.parentElement
+ let drag=null,pull=0,burst=0
+ function release(){
+   drag=null;pull=0;art.classList.remove('grabbing');play()
+ }
+ art.addEventListener('pointerdown',e=>{
+   if(stop()||!e.isPrimary||e.button!==0||e.target.closest('button'))return
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+   art.setPointerCapture(e.pointerId)
+   art.classList.add('grabbing')
+ })
+ art.addEventListener('pointermove',e=>{
+   if(drag?.id!==e.pointerId)return
+   pull=saturate((Math.hypot(e.clientX-drag.x,e.clientY-drag.y)-4)/(mount.clientWidth*.3))
+   play()
+ })
+ for(const event of ['pointerup','pointercancel','lostpointercapture']){
+   art.addEventListener(event,e=>{if(e.pointerId===drag?.id)release()})
+ }
+ window.addEventListener('blur',release)
  const flightCam=new OrthographicCamera(-1,1,1,-1,1,5000)
  flightCam.position.z=2200
  let shards=null,mode='none',travel=0,refresh=true
@@ -218,20 +284,29 @@ function start(){
    group.rotation.set(-.17+.09*Math.sin(.58*t)+now.y*.35,-.23+.12*Math.sin(t*.64)+now.x*.54,.078+.027*Math.sin(t*.5)-now.x*.055)
    group.position.set(now.x*.12,.16+Math.sin(t*1.06)*.105+now.y*.085,0)
    group.children.forEach((m,k)=>{m.position.y=.064*Math.sin(t*1.23+k*2);m.rotation.x=.05*Math.sin(.7*t+k)})
-   if(travel>.034){
+   const entrance=1-smooth(t/1.05)
+   group.rotation.y+=entrance*.85
+   group.rotation.z-=entrance*.18
+   group.scale.setScalar(1-.22*entrance)
+   group.children.forEach((mesh,k)=>{mesh.position.x=(k-1)*(3.03-entrance*1.2)})
+   burst+=(pull-burst)*(1-Math.exp(-dt*11))
+   if(travel>.034||burst>.015){
      setStage('flight')
      if(!shards)shards=crystalSections(forms,group)
-     placeSections(shards,group,mount.getBoundingClientRect(),target.getBoundingClientRect(),travel,innerWidth,innerHeight)
+     const bounds=mount.getBoundingClientRect()
+     const target={left:bounds.left+bounds.width*.07,right:bounds.right-bounds.width*.07,top:hero.getBoundingClientRect().bottom-30,height:120}
+     placeSections(shards,group,bounds,target,travel,innerWidth,innerHeight,burst)
      renderer.render(shards.field,flightCam)
    }else{
      setStage('home')
      renderer.render(scene,cam)
    }
    if(!failed)mount.classList.add('ready')
-   if(mode==='home')play()
+   if(mode==='home'||drag||burst>.015)play()
  }
  function pointerMove(e){
    const r=mount.getBoundingClientRect()
+   if(drag||travel<.035)play()
    pointer.set(Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Math.max(-1,Math.min(1,1-(e.clientY-r.top)/r.height*2)))
  }
  hero.addEventListener('pointermove',pointerMove,{passive:true})
@@ -251,14 +326,14 @@ function start(){
  window.addEventListener('portfolio-travel',update)
  document.addEventListener('visibilitychange',play)
  window.addEventListener('motionchanged',()=>{
-   if(stop()){setStage('rest');mount.classList.remove('ready','breaking')}
+   if(stop()){release();burst=0;setStage('rest');mount.classList.remove('ready','breaking')}
    else {refresh=true;update()}
  })
  update()
 }
 function boot(){
  if(stop()){window.addEventListener('motionchanged',boot,{once:true});return}
- if(navigator.connection?.saveData||!window.WebGL2RenderingContext||!window.ResizeObserver||!window.IntersectionObserver)return
+ if(!window.ResizeObserver||!window.IntersectionObserver)return
  try{start()}catch{mount.classList.remove('ready')}
 }
 if('requestIdleCallback' in window)requestIdleCallback(boot,{timeout:1000})
