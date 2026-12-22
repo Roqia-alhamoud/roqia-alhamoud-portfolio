@@ -1,4 +1,5 @@
 const translations = {
+  "جرّب إدارة طلبات التسجيل": "Try the enrollment dashboard",
   "صفحات المشاريع": "Project pages",
   "مكتب د. نايف الأيداء للمحاماة": "Dr. Naif Al-Aida Law Office",
   "تخطَّ إلى المحتوى": "Skip to content",
@@ -99,7 +100,9 @@ const translations = {
   "جامعة الملك سعود": "King Saud University",
   "دبلوم متوسط في البرمجة وقواعد البيانات": "Intermediate Diploma in Programming and Databases",
   "يسعدني التواصل بشأن فرص العمل والتعاون": "Get in touch about roles and collaborations",
-  "ملفاتي بالعربية والإنجليزية": "Downloads in Arabic and English",
+  "ملفاتي": "Downloads",
+  "السير الذاتية وملف الأعمال": "CVs and portfolio",
+  "كل ملف متاح بالعربية والإنجليزية بصيغة PDF.": "Each PDF includes Arabic and English versions.",
   "سيرة الإدارة والتسويق": "Administration and marketing CV",
   "السيرة التقنية": "Technical CV",
   "ملف الأعمال الشامل": "Full portfolio",

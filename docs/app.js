@@ -53,8 +53,7 @@ function setMotion(){
 $('.motion').onclick=()=>{motionOn=!motionOn;save('roqia-motion',motionOn?'1':'0');setMotion()}
 motionPref.addEventListener?.('change',setMotion)
 $('.locale').addEventListener('click', e=>{
- const section=$$('main>section').filter(el=>el.getBoundingClientRect().top<=innerHeight*.33).pop()
- e.currentTarget.hash=section?.id||'home'
+ e.currentTarget.hash=activeLink().hash
 })
 $('.theme').onclick=e=>studio.themeSwitch(e)
 function project(){return {...projects[active],facts:caseNotes[active],...(english?englishProjects[active]:{})}}
@@ -117,6 +116,7 @@ $('.tabs').onkeydown=e=>{
 }
 $$('.prev').forEach(el=>el.onclick=()=>selectProject(active-1))
 $$('.next').forEach(el=>el.onclick=()=>selectProject(active+1))
+$('.adminSample').onclick=()=>chooseDemo('qei')
 $('.startDemo').onclick=()=>chooseDemo(project().id)
 feature.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
 feature.addEventListener('touchend',e=>{
@@ -160,8 +160,12 @@ document.addEventListener('click',e=>{if(!e.target.closest('.menu')&&$('nav').cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('shown')){menu(false);$('.menu').focus()}})
 const links=$$('nav a')
 let currentNav, ticking=false
+function activeLink(){
+ if(scrollY+innerHeight>=root.scrollHeight-2)return links[links.length-1]
+ return links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.33).pop()||links[0]
+}
 function updateScroll(){
- const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.33).pop()||links[0]
+ const current=activeLink()
  if(currentNav!==current){
   links.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
   if(current.hash==='#contact')$('.contactBtn').setAttribute('aria-current','location')
@@ -194,7 +198,7 @@ function setupMotion(){
  gsap.registerPlugin(ScrollTrigger)
  gsap.from('.hello, .role, .summary, .cta',{y:17,opacity:.15,stagger:.135,duration:.62,ease:'power3.out',clearProps:'transform,opacity'})
  gsap.from('h1 span',{opacity:.06,stagger:.09,duration:.7,delay:.04,ease:'power2.out',clearProps:'opacity'})
- for(const el of $$('.labHead, .section .side, .jobs details, .skillList>div, .aboutBody, .contactInner')){
+ for(const el of $$('.labHead, .section .side, .jobs details, .skillList>div, .aboutBody, .files, .contactInner')){
   ScrollTrigger.create({trigger:el,start:'top 94%',once:true,onEnter:()=>{
    if(canMove())gsap.fromTo(el,{y:18,opacity:.4},{y:0,opacity:1,duration:.58,ease:'power2.out',clearProps:'transform,opacity'})
   }})
