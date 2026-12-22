@@ -106,8 +106,8 @@ const translations = {
   "سيرة الإدارة والتسويق": "Administration and marketing CV",
   "السيرة التقنية": "Technical CV",
   "ملف الأعمال الشامل": "Full portfolio",
-  "اختر السيرة الذاتية": "Choose a CV",
-  "كل ملف يتضمّن صفحة بالعربية وصفحة بالإنجليزية.": "Each CV has one page in Arabic and one in English."
+  "اختر ملفًا للتحميل": "Choose a download",
+  "السيرتان وملف الأعمال متاحة بالعربية والإنجليزية بصيغة PDF.": "Both CVs and the full portfolio include Arabic and English versions."
 }
 const projects=[
  {id:'pulse',title:'PulseFit',kind:'مشروع التخرّج',story:'عضوية رياضية واحدة تتيح للمشترك استخدام الأندية الشريكة في دول مختلفة.',tags:['Android','Java','Firebase'],alt:'تصوّر لتطبيق PulseFit وبطاقة العضوية الرياضية',view:'شاشة تسجيل الدخول وبطاقة العضوية في التطبيق',caption:'تصوّر لواجهة تطبيق التخرّج',label:'فكرة التطبيق',description:'كيف يواصل المشترك التمرين عند السفر؟ يربط التطبيق الأندية الرياضية من خلال نظام شراكات، فيستفيد المشترك من خدمات الأندية المشاركة في أكثر من دولة بعضوية واحدة.',focus:'دوري في التطوير',extra:'طوّرت تطبيق أندرويد بلغة Java. استخدمت Firebase Authentication لإنشاء حسابات المشتركين وتسجيل دخولهم، وCloud Firestore لحفظ بياناتهم وإدارتها.'},
