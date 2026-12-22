@@ -98,7 +98,7 @@ const studio=(()=>{
   $$('.download').forEach(b=>{b.classList.remove('sent');b.querySelector('use').setAttribute('href','#dl')})
   el.classList.add('sent')
   use.setAttribute('href','#check')
-  notify(t('طلبت تحميل ملف الأعمال PDF','PDF download requested'))
+  notify(t('بدأ طلب تحميل ملف PDF','PDF download requested'))
   downloadTimer=setTimeout(()=>{el.classList.remove('sent');use.setAttribute('href','#dl')},2200)
  }
  let visibility,observedDemo

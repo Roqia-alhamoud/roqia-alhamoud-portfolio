@@ -167,3 +167,41 @@ html[dir=ltr] .tabs button{padding-inline:.54rem;font-size:.93rem}.dialogBar h2{
 @media(max-width:365px){
  html[dir=ltr] .cta a{padding-inline:.45rem;font-size:.86rem}
 }
+
+/* Profile and bilingual downloads */
+.locale{display:inline-grid;place-items:center}
+.heroCopy .role{width:auto;max-width:100%;font-size:clamp(1.35rem,2.28vw,2.12rem);line-height:1.55;text-wrap:balance}
+.heroCopy .summary{max-width:34rem;font-size:clamp(1.09rem,1.47vw,1.3rem)}
+.cta{flex-wrap:wrap;gap:.62rem}
+.cta a,html[dir=ltr] .cta a{padding-inline:.95rem;gap:.52rem}
+.cta .talk{color:var(--accent);padding-inline:.4rem}
+.cta .talk:hover{text-decoration:underline;text-underline-offset:.35rem}
+.aboutBody h3,.files h3{font:600 1.15rem/1.6 var(--h);margin-bottom:.55rem}
+.contactInner{padding-bottom:2.2rem}
+.files{border-top:1px solid var(--line);padding:1.8rem 0 3.6rem}
+.fileLinks{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:1rem}
+.fileLinks a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.88rem 1.2rem;border-radius:.8rem;font:500 1rem/1.55 var(--h)}
+.fileLinks svg{color:var(--accent)}
+#resumes{width:min(94vw,31rem);overflow:auto}
+#resumes p{margin:1.2rem 1.4rem 0;color:var(--muted)}
+#resumes .fileLinks{padding:0 1.4rem 1.6rem;display:grid}
+@media(min-width:741px) and (max-width:1150px){
+ .heroCopy .cta a{font-size:.87rem;padding-inline:.72rem}
+ .heroCopy .cta svg{display:none}
+ .cta .talk{padding-inline:.1rem}
+}
+@media(max-width:740px){
+ .heroCopy .role{font-size:min(5.65vw,1.85rem)}
+ .heroCopy .summary{max-width:27rem;font-size:1.07rem}
+ .cta a,html[dir=ltr] .cta a{padding-inline:.7rem;gap:.4rem}
+ .fileLinks{display:grid}
+ .files{padding-bottom:2.5rem}
+ .fileLinks a{font-size:.95rem}
+}
+@media(max-width:520px){
+ .cta{row-gap:.2rem}
+ .cta .talk,html[dir=ltr] .cta .talk{flex-basis:100%;min-height:2.65rem;padding-block:.42rem}
+ .cta a:not(.talk) svg{display:none}
+}
+@media(min-width:741px){.mobileContact{display:none}}
+@media(max-width:1040px){nav.shown{max-height:calc(100dvh - var(--top));overflow:auto}}

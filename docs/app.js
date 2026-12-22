@@ -5,7 +5,8 @@ const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
 const saved=(key,fallback)=>{try{return localStorage.getItem(key)??fallback}catch{return fallback}}
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
 let motionOn=saved('roqia-motion','1')==='1'
-let english=false,active=0,swiped=0,touch=null,format='desktop',timer
+const english=root.lang==='en'
+let active=0,swiped=0,touch=null,format='desktop',timer
 const t=(ar,en)=>english?en:ar
 const asset=key=>window.portfolioMedia?.[key]||'assets/'+key+'.webp'
 const canMove=()=>!motionPref.matches&&!root.classList.contains('still')
@@ -13,31 +14,16 @@ function notify(msg){
  $('#notice').textContent=msg
  clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',2300)
 }
-const bilingual=[]
-const nodes=document.createTreeWalker(document,NodeFilter.SHOW_TEXT)
-for(let n=nodes.nextNode(); n; n=nodes.nextNode()){
- if(n.parentElement?.matches('script,style'))continue
- const ar=n.nodeValue, en=translations[ar.trim()]
- if(typeof en==='string')bilingual.push(()=>{n.nodeValue=t(ar,ar.replace(ar.trim(),en))})
+const resumes=$('#resumes')
+$('.cvChoice').onclick=e=>{
+ if(!resumes.showModal)return
+ e.preventDefault()
+ resumes.showModal()
 }
-$$('[aria-label],[title],[alt]').forEach(el=>{
- for (let key of ['aria-label','title','alt']){
-  const ar=el.getAttribute(key)
-  if(ar&&translations[ar])bilingual.push(()=>el.setAttribute(key,t(ar,translations[ar])))
- }
-})
-function setLang(en){
- english=en
- root.lang=en?'en':'ar'
- root.dir=en?'ltr':'rtl'
- bilingual.forEach(change=>change())
- const l=$('.locale')
- l.textContent=t('EN','عربي')
- l.lang=t('en','ar')
- l.setAttribute('aria-label',t('English','العربية'))
- save('roqia-language',root.lang)
- setTheme(root.classList.contains('light'))
- menu(false)
+resumes.onclick=e=>{
+ if(e.target===resumes||e.target.closest('a'))resumes.close()
+}
+function initLanguage(){
  setMotion()
  selectProject(active,false,false)
  renderDemo()
@@ -66,7 +52,10 @@ function setMotion(){
 }
 $('.motion').onclick=()=>{motionOn=!motionOn;save('roqia-motion',motionOn?'1':'0');setMotion()}
 motionPref.addEventListener?.('change',setMotion)
-$('.locale').onclick=()=>setLang(!english)
+$('.locale').addEventListener('click', e=>{
+ const section=$$('main>section').filter(el=>el.getBoundingClientRect().top<=innerHeight*.33).pop()
+ e.currentTarget.hash=section?.id||'home'
+})
 $('.theme').onclick=e=>studio.themeSwitch(e)
 function project(){return {...projects[active],facts:caseNotes[active],...(english?englishProjects[active]:{})}}
 function resetZoom(){
@@ -175,6 +164,8 @@ function updateScroll(){
  const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.33).pop()||links[0]
  if(currentNav!==current){
   links.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+  if(current.hash==='#contact')$('.contactBtn').setAttribute('aria-current','location')
+  else $('.contactBtn').removeAttribute('aria-current')
   currentNav=current
  }
  root.classList.toggle('scrolling',scrollY>32)
@@ -187,7 +178,7 @@ $$('.copy').forEach(b=>b.onclick=async()=>{
  try{await navigator.clipboard.writeText(field.textContent);notify(t('تم النسخ','Copied'))}
  catch{const range=document.createRange();range.selectNodeContents(field);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);notify(t('النص محدّد وجاهز للنسخ','Text selected for copying'))}
 })
-const symbols=['code','app','chart','db','mobile','code','db','team','tasks','check','db','chart','team','book','tiles']
+const symbols=['team','mail','check','book','tasks','check','db','book','tiles','ticket','tiles','call','team','code','app','chart','db','mobile','code','db']
 $$('.skillList li').forEach((item,k)=>{
  item.insertAdjacentHTML('afterbegin',svg(symbols[k]))
  item.onpointerdown=()=>{
@@ -212,5 +203,5 @@ function setupMotion(){
 studio.init()
 wireDemos()
 setTheme(saved('roqia-light','0')==='1')
-setLang(saved('roqia-language','ar')==='en')
+initLanguage()
 setupMotion()
