@@ -99,7 +99,6 @@ const translations = {
   "المؤهلات واللغات": "Education and languages",
   "جامعة الملك سعود": "King Saud University",
   "دبلوم متوسط في البرمجة وقواعد البيانات": "Intermediate Diploma in Programming and Databases",
-  "يسعدني التواصل بشأن فرص العمل والتعاون": "Get in touch about roles and collaborations",
   "ملفاتي": "Downloads",
   "السير الذاتية وملف الأعمال": "CVs and portfolio",
   "كل ملف متاح بالعربية والإنجليزية بصيغة PDF.": "Each PDF includes Arabic and English versions.",
